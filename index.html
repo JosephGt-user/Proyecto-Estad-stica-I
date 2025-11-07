@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto de Estadística I — Tabla y Gráficas</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="pill">Proyecto Estadística I • Resumen y Gráficas</div>
+    <h1>Tabla de datos, medidas y visualizaciones</h1>
+    <p class="muted">Pega tus datos numéricos separados por coma o espacio. Luego presiona <b>Calcular</b>.</p>
+    <p class="muted"><b>Requisitos:</b> Mínimo 21 datos, solo números enteros del 1 al 100.</p>
+  </header>
+
+  <div class="container grid">
+    <!-- IZQUIERDA: Datos y resultados -->
+    <section class="card">
+      <h2>1) Ingreso de datos</h2>
+      <label for="datos">Datos (números enteros del 1 al 100 separados por coma, espacio o salto de línea)</label>
+      <textarea id="datos" spellcheck="false">18, 23, 20, 22, 21, 19, 18, 20, 23, 24, 21, 22, 20, 19, 25, 26, 28, 18, 30, 24, 22, 20, 19, 21, 22, 23, 27, 29, 21, 20</textarea>
+      <div class="warning">Solo se permiten números del 1 al 100. Los valores fuera de este rango serán ignorados.</div>
+      <div id="errorMessage" class="error-message"></div>
+      <div id="successMessage" class="success-message"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnCalcular">Calcular</button>
+        <button id="btnLimpiar" class="secondary">Limpiar</button>
+        <button id="btnImprimir" class="secondary">Imprimir / PDF</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid #1e293b;margin:16px 0">
+
+      <h2>2) Medidas principales</h2>
+      <div class="kpi" id="kpis">
+        <!-- KPI cards insertados por JS -->
+      </div>
+
+      <h2 style="margin-top:18px">3) Tabla de frecuencias (datos sin agrupar)</h2>
+      <div id="freqTableWrap"></div>
+    </section>
+
+    <!-- DERECHA: Gráficas -->
+    <aside class="card">
+      <h2>4) Gráficas</h2>
+      <p class="tiny muted">Se actualizan automáticamente con tus datos.</p>
+      <div style="display:grid;gap:14px">
+        <div>
+          <h3 class="muted" style="margin:8px 0 6px">Barras — Frecuencias</h3>
+          <canvas id="barChart" height="220"></canvas>
+        </div>
+        <div>
+          <h3 class="muted" style="margin:8px 0 6px">Histograma (Sturges)</h3>
+          <canvas id="histChart" height="220"></canvas>
+        </div>
+        <div>
+          <h3 class="muted" style="margin:8px 0 6px">Pastel — % por valor</h3>
+          <canvas id="pieChart" height="220"></canvas>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div>Hecho para tareas rápidas de <b>Estadística I</b>. Incluye media, mediana, moda, rango, varianza, desviación estándar, cuartiles y percentiles.</div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
