@@ -11,3 +11,14 @@ Una aplicación web para calcular y visualizar estadísticas descriptivas de con
 - Diseño responsive y moderno
 
 ## Estructura del Proyecto
+
+proyecto-estadistica/
+├── index.html # Archivo principal
+├── css/
+│ └── style.css # Estilos
+├── js/
+│ ├── app.js # Lógica principal
+│ ├── statistics.js # Funciones estadísticas
+│ ├── charts.js # Configuración de gráficos
+│ └── utils.js # Utilidades
+└── README.md # Este archivo
